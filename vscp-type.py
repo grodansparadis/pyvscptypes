@@ -19,7 +19,7 @@
 #            !!!!!!!!!!!!!!!!!!!!  W A R N I N G  !!!!!!!!!!!!!!!!!!!!
 #                           This file is auto-generated
 #                see https://github.com/grodansparadis/vscp-classes
-#                        Generated: 2024-11-05 21:03:55.738670
+#                        Generated: 2026-11-30 11:19:06.853464
 #
  
  
@@ -70,8 +70,14 @@ VSCP_TYPE_PROTOCOL_GET_EVENT_INTEREST                = 40 # Get event interest.
 VSCP_TYPE_PROTOCOL_GET_EVENT_INTEREST_RESPONSE       = 41 # Get event interest response.
 VSCP_TYPE_PROTOCOL_ACTIVATE_NEW_IMAGE_ACK            = 48 # Activate new image ACK.
 VSCP_TYPE_PROTOCOL_ACTIVATE_NEW_IMAGE_NACK           = 49 # Activate new image NACK.
-VSCP_TYPE_PROTOCOL_START_BLOCK_ACK                   = 50 # Block data transfer ACK.
-VSCP_TYPE_PROTOCOL_START_BLOCK_NACK                  = 51 # Block data transfer NACK.
+VSCP_TYPE_PROTOCOL_START_BLOCK_ACK                   = 50 # Start Block ACK.
+VSCP_TYPE_PROTOCOL_START_BLOCK_NACK                  = 51 # Start Block NACK.
+VSCP_TYPE_PROTOCOL_BLOCK_CHUNK_ACK                   = 52 # Block Data Chunk ACK.
+VSCP_TYPE_PROTOCOL_BLOCK_CHUNK_NACK                  = 53 # Block Data Chunk NACK.
+VSCP_TYPE_PROTOCOL_BOOT_LOADER_CHECK                 = 54 # Bootloader CHECK.
+VSCP_TYPE_PROTOCOL_BOOT_LOADER_ABORT                 = 55 # Bootloader abort
+VSCP_TYPE_PROTOCOL_BOOT_LOADER_ABORT_ACK             = 56 # Bootloader abort ACK
+VSCP_TYPE_PROTOCOL_BOOT_LOADER_ABORT_NACK            = 57 # Bootloader abort NACK
 
 #  CLASS1.ALARM = 1  -  Alarm functionality
 VSCP_TYPE_ALARM_GENERAL                              = 0 # General event
@@ -157,7 +163,8 @@ VSCP_TYPE_MEASUREMENT_INDUCTANCE                     = 23 # Inductance
 VSCP_TYPE_MEASUREMENT_FLUX_OF_LIGHT                  = 24 # Luminous Flux
 VSCP_TYPE_MEASUREMENT_ILLUMINANCE                    = 25 # Illuminance
 VSCP_TYPE_MEASUREMENT_RADIATION_DOSE_ABSORBED        = 26 # Radiation dose (absorbed)
-VSCP_TYPE_MEASUREMENT_CATALYTIC_ACITIVITY            = 27 # Catalytic activity
+VSCP_TYPE_MEASUREMENT_CATALYTIC_ACTIVITY             = 27 # Catalytic activity
+VSCP_TYPE_MEASUREMENT_CATALYTIC_ACITIVITY            = 27 # Alternative token, use VSCP_TYPE_MEASUREMENT_CATALYTIC_ACTIVITY
 VSCP_TYPE_MEASUREMENT_VOLUME                         = 28 # Volume
 VSCP_TYPE_MEASUREMENT_SOUND_INTENSITY                = 29 # Sound intensity
 VSCP_TYPE_MEASUREMENT_ANGLE                          = 30 # Angle, direction or similar
@@ -170,14 +177,14 @@ VSCP_TYPE_MEASUREMENT_FLOW                           = 36 # Flow
 VSCP_TYPE_MEASUREMENT_THERMAL_RESISTANCE             = 37 # Thermal resistance
 VSCP_TYPE_MEASUREMENT_REFRACTIVE_POWER               = 38 # Refractive (optical) power
 VSCP_TYPE_MEASUREMENT_DYNAMIC_VISCOSITY              = 39 # Dynamic viscosity
-VSCP_TYPE_MEASUREMENT_SOUND_IMPEDANCE                = 40 # Sound impedance
+VSCP_TYPE_MEASUREMENT_SOUND_IMPEDANCE                = 40 # Specific acoustic impedance
 VSCP_TYPE_MEASUREMENT_SOUND_RESISTANCE               = 41 # Sound resistance
 VSCP_TYPE_MEASUREMENT_ELECTRIC_ELASTANCE             = 42 # Electric elastance
 VSCP_TYPE_MEASUREMENT_LUMINOUS_ENERGY                = 43 # Luminous energy
 VSCP_TYPE_MEASUREMENT_LUMINANCE                      = 44 # Luminance
 VSCP_TYPE_MEASUREMENT_CHEMICAL_CONCENTRATION_MOLAR   = 45 # Chemical (molar) concentration
 VSCP_TYPE_MEASUREMENT_CHEMICAL_CONCENTRATION_MASS    = 46 # Chemical (mass) concentration
-VSCP_TYPE_MEASUREMENT_DOSE_EQVIVALENT                = 47 # Reserved
+VSCP_TYPE_MEASUREMENT_RESERVED47                     = 47 # Reserved
 VSCP_TYPE_MEASUREMENT_RESERVED48                     = 48 # Reserved
 VSCP_TYPE_MEASUREMENT_DEWPOINT                       = 49 # Dew Point
 VSCP_TYPE_MEASUREMENT_RELATIVE_LEVEL                 = 50 # Relative Level
@@ -191,7 +198,8 @@ VSCP_TYPE_MEASUREMENT_SPECTRAL_IRRADIANCE            = 57 # Spectral irradiance
 VSCP_TYPE_MEASUREMENT_SOUND_PRESSURE                 = 58 # Sound pressure (acoustic pressure)
 VSCP_TYPE_MEASUREMENT_SOUND_DENSITY                  = 59 # Sound energy density
 VSCP_TYPE_MEASUREMENT_SOUND_LEVEL                    = 60 # Sound level
-VSCP_TYPE_MEASUREMENT_RADIATION_DOSE_EQ              = 61 # Radiation dose (equivalent)
+VSCP_TYPE_MEASUREMENT_DOSE_EQUIVALENT                = 61 # Radiation dose (equivalent)
+VSCP_TYPE_MEASUREMENT_DOSE_EQVIVALENT                = 61 # Alternative token, use VSCP_TYPE_MEASUREMENT_DOSE_EQUIVALENT
 VSCP_TYPE_MEASUREMENT_RADIATION_DOSE_EXPOSURE        = 62 # Radiation dose (exposure)
 VSCP_TYPE_MEASUREMENT_POWER_FACTOR                   = 63 # Power factor
 VSCP_TYPE_MEASUREMENT_REACTIVE_POWER                 = 64 # Reactive Power
@@ -217,6 +225,19 @@ VSCP_TYPE_DATA_DA                                    = 3 # D/A value
 VSCP_TYPE_DATA_RELATIVE_STRENGTH                     = 4 # Relative strength
 VSCP_TYPE_DATA_SIGNAL_LEVEL                          = 5 # Signal Level
 VSCP_TYPE_DATA_SIGNAL_QUALITY                        = 6 # Signal Quality
+VSCP_TYPE_DATA_GENERAL_COUNTER                       = 7 # General counter value
+VSCP_TYPE_DATA_PARTS_PER_X                           = 8 # Parts per x
+VSCP_TYPE_DATA_STATE                                 = 9 # State
+VSCP_TYPE_DATA_PID_P                                 = 11 # PID-P
+VSCP_TYPE_DATA_PID_I                                 = 12 # PID-I
+VSCP_TYPE_DATA_PID_D                                 = 13 # PID-D
+VSCP_TYPE_DATA_RESERVED14                            = 14 # Reserved
+VSCP_TYPE_DATA_PID_KP                                = 15 # PID-Kp
+VSCP_TYPE_DATA_PID_KI                                = 16 # PID-Ki
+VSCP_TYPE_DATA_PID_KD                                = 17 # PID-Kd
+VSCP_TYPE_DATA_PID_SETPOINT                          = 18 # PID-Setpoint
+VSCP_TYPE_DATA_PID_PROCESS_VALUE                     = 19 # PID-Process value
+VSCP_TYPE_DATA_PID_ERROR                             = 20 # PID-Error
 
 #  CLASS1.INFORMATION = 20  -  Information
 VSCP_TYPE_INFORMATION_GENERAL                        = 0 # General event
@@ -327,9 +348,9 @@ VSCP_TYPE_CONTROL_RESUME                             = 13 # Resume
 VSCP_TYPE_CONTROL_PAUSE                              = 14 # Pause
 VSCP_TYPE_CONTROL_ACTIVATE                           = 15 # Activate
 VSCP_TYPE_CONTROL_DEACTIVATE                         = 16 # Deactivate
-VSCP_TYPE_CONTROL_RESERVED17                         = 17 # Reserved for future use
-VSCP_TYPE_CONTROL_RESERVED18                         = 18 # Reserved for future use
-VSCP_TYPE_CONTROL_RESERVED19                         = 19 # Reserved for future use
+VSCP_TYPE_CONTROL_TURN_ALL_OFF                       = 17 # Set all devices off
+VSCP_TYPE_CONTROL_TURN_ALL_ON                        = 18 # Set all devices on
+VSCP_TYPE_CONTROL_TURN_ALL_X                         = 19 # Set all device on/off as of argument
 VSCP_TYPE_CONTROL_DIM_LAMPS                          = 20 # Dim lamp(s)
 VSCP_TYPE_CONTROL_CHANGE_CHANNEL                     = 21 # Change Channel
 VSCP_TYPE_CONTROL_CHANGE_LEVEL                       = 22 # Change Level
@@ -344,12 +365,12 @@ VSCP_TYPE_CONTROL_TIMED_PULSE_ON                     = 30 # Timed pulse on
 VSCP_TYPE_CONTROL_TIMED_PULSE_OFF                    = 31 # Timed pulse off
 VSCP_TYPE_CONTROL_SET_COUNTRY_LANGUAGE               = 32 # Set country/language
 VSCP_TYPE_CONTROL_BIG_CHANGE_LEVEL                   = 33 # Big Change level
-VSCP_TYPE_CONTROL_SHUTTER_UP                         = 34 # Move shutter up
-VSCP_TYPE_CONTROL_SHUTTER_DOWN                       = 35 # Move shutter down
-VSCP_TYPE_CONTROL_SHUTTER_LEFT                       = 36 # Move shutter left
-VSCP_TYPE_CONTROL_SHUTTER_RIGHT                      = 37 # Move shutter right
-VSCP_TYPE_CONTROL_SHUTTER_MIDDLE                     = 38 # Move shutter to middle position
-VSCP_TYPE_CONTROL_SHUTTER_PRESET                     = 39 # Move shutter to preset position
+VSCP_TYPE_CONTROL_SHUTTER_UP                         = 34 # Move (shutter) up
+VSCP_TYPE_CONTROL_SHUTTER_DOWN                       = 35 # Move (shutter) down
+VSCP_TYPE_CONTROL_SHUTTER_LEFT                       = 36 # Move (shutter) left
+VSCP_TYPE_CONTROL_SHUTTER_RIGHT                      = 37 # Move (shutter) right
+VSCP_TYPE_CONTROL_SHUTTER_MIDDLE                     = 38 # Move (shutter) to middle position
+VSCP_TYPE_CONTROL_SHUTTER_PRESET                     = 39 # Move (shutter) to preset position
 VSCP_TYPE_CONTROL_ALL_LAMPS_ON                       = 40 # (All) Lamp(s) on
 VSCP_TYPE_CONTROL_ALL_LAMPS_OFF                      = 41 # (All) Lamp(s) off
 VSCP_TYPE_CONTROL_LOCK                               = 42 # Lock
@@ -538,7 +559,8 @@ VSCP_TYPE_WEATHER_WARNING_LEVEL2                     = 47 # Warning level 2
 VSCP_TYPE_WEATHER_WARNING_LEVEL3                     = 48 # Warning level 3
 VSCP_TYPE_WEATHER_WARNING_LEVEL4                     = 49 # Warning level 4
 VSCP_TYPE_WEATHER_WARNING_LEVEL5                     = 50 # Warning level 5
-VSCP_TYPE_WEATHER_ARMAGEDON                          = 51 # Armageddon
+VSCP_TYPE_WEATHER_ARMAGEDDON                         = 51 # Armageddon
+VSCP_TYPE_WEATHER_ARMAGEDON                          = 51 # Alternative token, use VSCP_TYPE_WEATHER_ARMAGEDDON
 VSCP_TYPE_WEATHER_UV_INDEX                           = 52 # UV Index
 
 #  CLASS1.WEATHER_FORECAST = 95  -  Weather forecast
@@ -587,7 +609,8 @@ VSCP_TYPE_CONFIGURATION_COMMIT                       = 7 # Commit configuration
 VSCP_TYPE_CONFIGURATION_COMMIT_ACK                   = 8 # Commit configuration acknowledge
 VSCP_TYPE_CONFIGURATION_COMMIT_NACK                  = 9 # Commit configuration negative acknowledge
 VSCP_TYPE_CONFIGURATION_RELOAD                       = 10 # Reload configuration
-VSCP_TYPE_CONFIGURATION_REALOD_ACK                   = 11 # Reload configuration acknowledge
+VSCP_TYPE_CONFIGURATION_RELOAD_ACK                   = 11 # Reload configuration acknowledge
+VSCP_TYPE_CONFIGURATION_REALOD_ACK                   = 11 # Alternative token, use VSCP_TYPE_CONFIGURATION_RELOAD_ACK
 VSCP_TYPE_CONFIGURATION_RELOAD_NACK                  = 12 # Reload configuration negative acknowledge
 VSCP_TYPE_CONFIGURATION_RESTORE                      = 13 # Restore configuration
 VSCP_TYPE_CONFIGURATION_RESTORE_ACK                  = 14 # Restore configuration acknowledge
@@ -925,6 +948,9 @@ VSCP2_TYPE_SECURITY_SETKEY                           = 1 # Set key
 
 #  CLASS2.MEASUREMENT_FLOAT = 1060  -  Level II Measurement float
 # 	Event types is the same as  CLASS1.MEASUREMENT = 10  -  Measurement
+
+#  CLASS2.TIMED_WEATHER_FORECAST = 1080  -  Timed weather forecast
+# 	Event types is the same as  CLASS1.WEATHER = 90  -  Weather
 
 #  CLASS2.VSCPD = 65535  -  Level II VSCP Daemon internal events
 VSCP2_TYPE_VSCPD_GENERAL                             = 0 # General event
