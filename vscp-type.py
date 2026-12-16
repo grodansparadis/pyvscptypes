@@ -19,7 +19,7 @@
 #            !!!!!!!!!!!!!!!!!!!!  W A R N I N G  !!!!!!!!!!!!!!!!!!!!
 #                           This file is auto-generated
 #                see https://github.com/grodansparadis/vscp-classes
-#                        Generated: 2026-11-30 11:19:06.853464
+#                        Generated: 2026-12-16 14:24:58.374434
 #
  
  
@@ -329,6 +329,12 @@ VSCP_TYPE_INFORMATION_EXIT                           = 85 # Exit
 VSCP_TYPE_INFORMATION_INCREMENTED                    = 86 # Incremented
 VSCP_TYPE_INFORMATION_DECREMENTED                    = 87 # Decremented
 VSCP_TYPE_INFORMATION_PROXIMITY_DETECTED             = 88 # Proximity detected
+VSCP_TYPE_INFORMATION_MOONRISE                       = 89 # Moonrise
+VSCP_TYPE_INFORMATION_MOONSET                        = 90 # Moonset
+VSCP_TYPE_INFORMATION_NEW_MOON                       = 91 # New moon
+VSCP_TYPE_INFORMATION_FIRST_QUARTER_MOON             = 92 # First quarter moon
+VSCP_TYPE_INFORMATION_FULL_MOON                      = 93 # Full moon
+VSCP_TYPE_INFORMATION_LAST_QUARTER_MOON              = 94 # Last quarter moon
 
 #  CLASS1.CONTROL = 30  -  Control
 VSCP_TYPE_CONTROL_GENERAL                            = 0 # General event
